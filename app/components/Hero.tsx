@@ -22,8 +22,18 @@ export default function Hero() {
     const material = new THREE.MeshNormalMaterial();
     const cube = new THREE.Mesh(geometry, material);
     scene.add(cube);
-    renderer.render(scene, camera);
-    return () => {};
+    let frameId = 0;
+    function tick() {
+      cube.rotation.x += 0.01;
+      cube.rotation.y += 0.01;
+      renderer.render(scene, camera);
+      frameId = requestAnimationFrame(tick);
+    }
+    tick();
+    return () => {
+      cancelAnimationFrame(frameId);
+      renderer.dispose();
+    };
   }, []);
   return <canvas ref={canvasRef} />;
 }
